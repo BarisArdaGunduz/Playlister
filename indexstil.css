@@ -1,0 +1,266 @@
+/* --- SPOTIFY ESİNLEMELİ KOYU YEŞİL TEMA --- */
+:root {
+    --vintage-krem: #f5f5f5;
+    --is-karasi: #121212;
+    --caz-yesili: #1db954;
+    --mat-kirmizi: #1ed760;
+    --hardal-sarisi: #1ed760;
+
+}
+
+/* --- GENEL AYARLAR --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #252525 0, #121212 520px);
+    color: #f5f5f5;
+}
+
+/* --- NAVİGASYON ÇUBUĞU --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: var(--is-karasi); /* Gece kulübü/caz bar havası için koyu arka plan */
+    border-bottom: 3px solid var(--hardal-sarisi); /* Altına altın sarısı şık bir çizgi */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Sol Taraf (Logo ve İkon) */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--vintage-krem);
+}
+
+.logo i {
+    color: var(--hardal-sarisi); /* Nota ikonunu kasetin yıldız sarısı yaptık */
+    font-size: 32px;
+}
+
+/* Sağ Taraf (Butonlar) */
+.nav-linkler {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-nav {
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Giriş Yap Butonu */
+.btn-giris {
+    color: var(--vintage-krem);
+    background-color: transparent;
+    border: 2px solid var(--caz-yesili);
+}
+
+.btn-giris:hover {
+    background-color: var(--caz-yesili);
+    color: var(--vintage-krem);
+}
+
+/* Kayıt Ol Butonu */
+.btn-kayit {
+    background-color: var(--caz-yesili);
+    color: var(--vintage-krem);
+    border: 2px solid var(--caz-yesili);
+}
+
+.btn-kayit:hover {
+    background-color: transparent;
+    color: var(--caz-yesili);
+}
+
+/* --- HERO (KARŞILAMA) BÖLÜMÜ --- */
+.hero-bolumu {
+    text-align: center;
+    padding: 80px 20px 40px 20px;
+}
+
+.hero-bolumu h1 {
+    font-size: 45px;
+    color: var(--mat-kirmizi); /* Başlığı çizimdeki o vurucu kırmızı yaptık */
+    margin-bottom: 15px;
+}
+
+.hero-bolumu p {
+    font-size: 18px;
+    color: #ffffff;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- KARTLAR (BİLGİ) BÖLÜMÜ --- */
+.ozellikler-bolumu {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px;
+    flex-wrap: wrap;
+}
+
+.kart {
+    background-color: #181818;
+    width: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.kart:hover {
+    transform: translateY(-10px);
+}
+
+/* Kart Resimleri */
+.kart-resim {
+    width: 100%;
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+
+.playlist-resmi {
+    background-image: url('assets/plak.jpg');
+}
+
+.sanatci-resmi {
+    background-image: url('assets/mj.jpg');
+}
+
+.cihazlar-resmi {
+    background-image: url('assets/plakk2.jpg');
+}
+
+/* Kartın İçindeki Yazılar */
+.kart-icerik {
+    padding: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.kart-ikon {
+    background-color: var(--hardal-sarisi);
+    color: var(--is-karasi);
+    font-size: 24px;
+    padding: 15px;
+    border-radius: 50%;
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 3px solid var(--is-karasi);
+}
+
+.kart-icerik h3 {
+    margin-top: 15px;
+    font-size: 22px;
+    color: var(--vintage-krem); /* Koyu kırmızı üzerinde harika okunan krem rengi */
+}
+
+.kart-icerik p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--vintage-krem);
+    opacity: 0.85;
+}
+
+/* Navbar Scroll Efekti (Cam Görünümü) */
+.navbar {
+    transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+    padding: 10px 50px;
+    background-color: rgba(28, 26, 23, 0.9); /* İs karası renginin şeffaf hali */
+    backdrop-filter: blur(10px);
+}
+
+/* Daktilo İmleci */
+#daktilo-baslik::after {
+    content: '|';
+    animation: imlecYanipSonme 0.8s infinite;
+    color: var(--is-karasi);
+}
+
+@keyframes imlecYanipSonme {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Kartların Belirme Animasyonu */
+.gizli {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+.goster {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 3. Kartın Resmi */
+.cihazlar-resmi {
+    background-image: url('assets/kaset.jpg');
+}
+
+/* İstatistik Şeridi Tasarımı */
+.istatistikler {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(135deg, var(--is-karasi), var(--caz-yesili)); 
+    padding: 60px 20px;
+    border-top: 2px solid var(--hardal-sarisi);
+    border-bottom: 2px solid var(--hardal-sarisi);
+    margin: 40px 0;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.istatistik-kutu {
+    text-align: center;
+}
+
+.istatistik-kutu h2 {
+    font-size: 45px;
+    color: var(--hardal-sarisi);
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+
+.istatistik-kutu p {
+    font-size: 18px;
+    color: var(--vintage-krem);
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Altbilgi (Footer) Tasarımı */
+.site-altbilgi {
+    text-align: center;
+    padding: 30px;
+    background-color: var(--is-karasi);
+    border-top: 1px solid rgba(206, 192, 164, 0.2);
+}
+
+.site-altbilgi p {
+    margin: 0;
+    color: var(--vintage-krem);
+    opacity: 0.6;
+    font-size: 14px;
+}
